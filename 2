@@ -1,0 +1,81 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+double* full_elements(double *ptr_array, int n);
+double* calc_elements(double *ptr_array, int n);
+int put_elements(double *ptr_array, int n);
+
+
+int delete_k(double* ptr_arr, int size, int k) {
+    int n = size-1;
+    for (int i = k; i < (size - 1); i++) ptr_arr[i] = ptr_arr[i + 1];
+    return n;
+}
+
+double* full_elements(double *ptr_array, int n) {
+    for (int i=0; i < n; i++) {
+        ptr_array[i] = ((double)rand() / RAND_MAX) - 1.0;
+
+    }
+    return ptr_array;
+}
+
+double* calc_elements(double *ptr_array, int n) {
+    for (int i=0; i < n; i++) {
+        ptr_array[i] = ptr_array[i] * 2;
+    }
+
+    return ptr_array;
+}
+
+double* insert_nines(double *ptr_arr, int *n, double k) {
+    int size_n = (*n) + 1;
+    int random_position = (int)rand() % ((*n)-1) - 1;
+    double* ptr_arr_n = realloc(ptr_arr, size_n * sizeof(double));
+    ptr_arr = ptr_arr_n;
+    for (int i=size_n; i<random_position; i--) {
+        ptr_arr[i] = ptr_arr[i - 1];
+    }
+    ptr_arr[random_position] = k;
+    *n = size_n;
+    return ptr_arr;
+}
+
+int put_elements(double *ptr_array, int n) {
+    for (int i=0; i < n; i++) {
+        printf("%g, ", ptr_array[i]);
+    }
+    
+    return 0;
+}
+
+int main() {
+    double * ptr_array;
+    int n;
+
+    srand((unsigned)time(NULL));
+
+    printf("Введите размер массива: ");
+    scanf("%d", &n);
+
+    ptr_array = (double*)malloc(n * sizeof(double));
+    if (ptr_array == NULL) {
+        puts("error");
+        return -1;
+    }
+
+    // for (int i=0; i<n; i++) {
+    //     printf("array[%d] = ", i);
+    //     scanf("%lf", &ptr_array[i]);
+    // }
+
+    full_elements(ptr_array, n);
+    calc_elements(ptr_array, n);
+    n = delete_k(ptr_array, n, 5);
+    insert_nines(ptr_array, &n, 5);
+
+    put_elements(ptr_array, n);
+    
+    free(ptr_array);
+}
