@@ -1,0 +1,91 @@
+#include <stdio.h>
+#include <stdbool.h>
+#include <stdlib.h>
+
+
+double* full_elements(double *ptr_array, int n, _Bool reversed) {
+    if (reversed == true) {
+        for (int i=n; i > 0; i--) {
+            ptr_array[n-i] = rand() % (30 - 1);
+
+        }
+    }
+    else {
+        for (int i=0; i < n; i++) {
+            ptr_array[i] = rand() % (30 - 1);
+
+        }
+    }
+    return ptr_array;
+}
+
+double sum_array(double* ptr_array, int n) {
+    double sum;
+
+    for (int i=0; i<n; i++) {
+        sum = sum + ptr_array[i];
+    }
+
+    return sum;
+}
+
+int main() {
+    double * ptr_array;
+    int n;
+
+    printf("Введите размер массива: ");
+    scanf("%d", &n);
+
+    ptr_array = (double*)malloc(n * sizeof(double));
+    if (ptr_array == NULL) {
+        puts("error");
+        return -1;
+    }
+
+    full_elements(ptr_array, n, false);
+
+    double* ptr_array_a = (double*)malloc(n * sizeof(double));
+    if (ptr_array_a == NULL) {
+        puts("error");
+        return -1;
+    }
+
+    full_elements(ptr_array_a, n, false);
+
+    double* ptr_array_b = (double*)malloc(n * sizeof(double));
+    if (ptr_array_b == NULL) {
+        puts("error");
+        return -1;
+    }
+
+    full_elements(ptr_array_b, n, true);
+
+    double* ptr_array_a_merged = realloc(ptr_array, 2 * n * sizeof(double));
+    ptr_array = ptr_array_a_merged;
+
+    double* ptr_array_b_merged = realloc(ptr_array_a_merged, 3 * n * sizeof(double));
+    ptr_array = ptr_array_b_merged;
+
+    for (int i=0; i < n; i++) {
+        ptr_array[n + i] = ptr_array_a[i];
+        ptr_array[2*n + i] = ptr_array_b[i];
+    }
+
+    double* ptr_array_c = (double*)malloc(n * sizeof(double));
+    if (ptr_array_c == NULL) {
+        puts("error");
+        return -1;
+    }
+
+    full_elements(ptr_array_c, n, false);
+
+    for (int i=0; i<3*n; i++) {
+        printf("%lf\n", ptr_array[i]);
+    }
+
+    double sum = sum_array(ptr_array_c, n);
+
+    printf("Сумма c: %lf", sum);
+
+    return 0;
+}
